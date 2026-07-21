@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>健身指南 · 男 40 / 170 厘米 / 81 公斤</title>
+<style>
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --surface-2:#f7f9fb; --fg:#1f2933; --muted:#5b6573;
+  --line:#e4e8ee; --line-2:#eef1f5;
+  --brand:#13a36b; --brand-weak:#e7f7ef; --brand-ink:#0b6b46;
+  --train:#e2554d; --train-bg:#fdecea; --train-ink:#b23a32;
+  --ride:#2f80ed; --ride-bg:#eaf2fe; --ride-ink:#1d5fc4;
+  --rest:#8a9099; --rest-bg:#f1f3f5; --rest-ink:#5b6168;
+  --ok:#1a7f37; --warn:#9a6700; --warn-bg:#fff8e6; --star-bg:#eaf2fe; --star-ink:#1d5fc4;
+  --carb:#2f80ed; --carb-bg:#eaf2fe; --carb-ink:#1d5fc4;
+  --pro:#7c5cff; --pro-bg:#efecff; --pro-ink:#5b3fd6;
+  --fat:#e8943a; --fat-bg:#fef3e0; --fat-ink:#9a5e12;
+  --veg:#2bb673; --veg-bg:#e8f7ee; --veg-ink:#137a4a;
+  --radius:16px; --radius-sm:11px; --shadow:0 1px 3px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.05);
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06);
+}
+html[data-theme="dark"]{
+  --bg:#0e131a; --surface:#161d27; --surface-2:#1b2430; --fg:#e6edf3; --muted:#94a3b3;
+  --line:#26313d; --line-2:#202a36;
+  --brand:#2ecf8b; --brand-weak:#0f2a1f; --brand-ink:#7be7b4;
+  --train:#ff6f66; --train-bg:#2a1714; --train-ink:#ff9b94;
+  --ride:#5aa0ff; --ride-bg:#15233a; --ride-ink:#9cc2ff;
+  --rest:#7b8794; --rest-bg:#1c242e; --rest-ink:#aab4c0;
+  --ok:#5bd07f; --warn:#e0b359; --warn-bg:#2a2310; --star-bg:#15233a; --star-ink:#9cc2ff;
+  --carb:#5aa0ff; --carb-bg:#15233a; --carb-ink:#9cc2ff;
+  --pro:#a78bff; --pro-bg:#211d35; --pro-ink:#c5b6ff;
+  --fat:#f0a857; --fat-bg:#2c2310; --fat-ink:#f0c089;
+  --veg:#43c98a; --veg-bg:#10281c; --veg-ink:#7be7b4;
+  --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:15px;}
+.hidden{display:none!important}
+
+/* ===== 顶栏 ===== */
+.appbar{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.appbar .brand{display:flex;align-items:center;gap:9px;min-width:0}
+.appbar .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--ride));display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto}
+.appbar .title{font-weight:800;font-size:15px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar .sub{font-size:11px;color:var(--muted);font-weight:500}
+.appbar .spacer{flex:1}
+.iconbtn{width:40px;height:40px;border:1px solid var(--line);background:var(--surface-2);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;color:var(--fg)}
+.iconbtn:active{transform:scale(.94)}
+
+/* ===== 周切换 ===== */
+.weekbar{display:flex;gap:7px;overflow-x:auto;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line);scrollbar-width:none}
+.weekbar::-webkit-scrollbar{display:none}
+.wchip{flex:0 0 auto;min-width:58px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:7px 4px;background:var(--surface-2);cursor:pointer;transition:.15s}
+.wchip b{display:block;font-size:13px;font-weight:700}
+.wchip span{font-size:11px;color:var(--muted)}
+.wchip.tr{border-color:var(--train);background:var(--train-bg)}
+.wchip.tr b{color:var(--train-ink)}
+.wchip.act{border-color:var(--ride);background:var(--ride-bg)}
+.wchip.act b{color:var(--ride-ink)}
+.wchip.rs b{color:var(--rest-ink)}
+.wchip.on{outline:2px solid var(--brand);outline-offset:1px}
+
+/* ===== 内容 ===== */
+.content{max-width:920px;margin:0 auto;padding:16px 14px 96px}
+.view{animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* 今日头部 */
+.dayhead{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:15px 16px;margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dayhead .dt{font-size:19px;font-weight:800}
+.dayhead .tagk{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:700}
+.tagk.tr{background:var(--train-bg);color:var(--train-ink)}
+.tagk.act{background:var(--ride-bg);color:var(--ride-ink)}
+.tagk.rs{background:var(--rest-bg);color:var(--rest-ink)}
+.dayhead .kcal{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}
+.dayhead .kcal b{display:block;font-size:15px;color:var(--fg)}
+.deficit{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--brand);border-radius:20px;padding:1px 9px}
+
+/* 区段 */
+.block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:15px 16px;margin-bottom:14px}
+.block > .bl-h{font-size:15px;font-weight:800;margin:0 0 10px;display:flex;align-items:center;gap:7px}
+.bl-h .em{font-size:17px}
+
+/* 竖向时间轴 */
+.tl{position:relative;padding-left:70px;margin-top:4px}
+.tl::before{content:"";position:absolute;left:52px;top:6px;bottom:6px;width:3px;background:var(--line);border-radius:2px}
+.meal{position:relative;margin:0 0 15px}
+.meal:last-child{margin-bottom:2px}
+.meal .dot{position:absolute;left:-21px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--surface);border:3px solid var(--brand);z-index:1}
+.meal.ride .dot{border-color:var(--ride)}
+.meal-time{position:absolute;left:-70px;width:46px;text-align:right;top:3px;font-weight:800;font-size:13px;color:var(--muted)}
+.meal-name{font-weight:700;font-size:14px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.fc{display:inline-block;font-size:12.5px;line-height:1.3;padding:4px 10px;border-radius:9px;border:1px solid;white-space:nowrap}
+.fc-carb{background:var(--carb-bg);border-color:var(--carb-bg);color:var(--carb-ink)}
+.fc-pro{background:var(--pro-bg);border-color:var(--pro-bg);color:var(--pro-ink)}
+.fc-fat{background:var(--fat-bg);border-color:var(--fat-bg);color:var(--fat-ink)}
+.fc-veg{background:var(--veg-bg);border-color:var(--veg-bg);color:var(--veg-ink)}
+.meal-kcal{font-size:11.5px;color:var(--ok);font-weight:700;margin-top:6px}
+.summary{font-size:13px;color:var(--muted);margin:4px 0 0;line-height:1.6}
+.summary b{color:var(--fg)}
+
+/* 动作卡 */
+.ex{display:flex;flex-direction:column;gap:10px}
+.ex .row{border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:11px 12px;background:var(--surface-2)}
+.ex .row .nm{font-weight:700;font-size:14px}
+.ex .row .meta{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}
+.mtag{font-size:11.5px;padding:2px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.mtag.w{color:var(--brand-ink);border-color:var(--brand-weak);background:var(--brand-weak)}
+.ex .row .tip{font-size:12.5px;color:var(--muted);line-height:1.5}
+.ridenote{background:var(--ride-bg);border:1px solid var(--ride-bg);border-radius:var(--radius-sm);padding:11px 13px;color:var(--ride-ink);font-size:13.5px;line-height:1.6}
+.restnote{background:var(--rest-bg);border-radius:var(--radius-sm);padding:12px 14px;color:var(--rest-ink);font-size:14px}
+.note{background:var(--warn-bg);border:1px solid var(--warn-bg);border-radius:var(--radius-sm);padding:10px 13px;color:var(--warn);font-size:13px;margin-top:10px;line-height:1.6}
+.star{background:var(--star-bg);border:1px solid var(--star-bg);border-radius:var(--radius-sm);padding:10px 13px;color:var(--star-ink);font-size:13px;margin-top:10px;line-height:1.6}
+.walks{font-size:13px;color:var(--ride-ink);background:var(--ride-bg);border-radius:var(--radius-sm);padding:9px 13px;margin-top:11px;line-height:1.5}
+
+/* 一周紧凑卡 */
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+.daymini{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:var(--radius-sm);padding:13px 14px;cursor:pointer;box-shadow:var(--shadow-sm);transition:.15s}
+.daymini:active{transform:scale(.99)}
+.daymini.tr{border-left-color:var(--train)}
+.daymini.act{border-left-color:var(--ride)}
+.daymini.rs{border-left-color:var(--rest)}
+.daymini .dm-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.daymini .dm-h b{font-size:15px}
+.daymini .dm-k{font-size:12px;color:var(--muted);white-space:nowrap}
+.daymini .dm-x{font-size:12.5px;color:var(--muted);margin-top:5px}
+.daymini .dm-x b{color:var(--fg)}
+
+/* 通用文本 */
+.h2{font-size:18px;font-weight:800;margin:6px 0 4px}
+.h3{font-size:15.5px;font-weight:800;margin:18px 0 6px}
+.p{font-size:14px;color:var(--fg);margin:8px 0;line-height:1.7}
+.ul{margin:8px 0;padding-left:1.3em;font-size:14px;line-height:1.75}
+.ul li{margin:5px 0}
+.kvtable{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+.kvtable th,.kvtable td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.kvtable th{background:var(--surface-2);font-weight:700}
+.quote{border-left:4px solid var(--line);background:var(--surface-2);margin:12px 0;padding:10px 14px;color:var(--muted);font-size:12.5px;line-height:1.6;border-radius:0 10px 10px 0}
+
+/* 备餐份卡 / 补剂 */
+.prepcard{border:1px solid var(--ride);background:var(--ride-bg);border-radius:var(--radius-sm);padding:12px 14px}
+.prepcard .pp-h{font-weight:800;font-size:14px;color:var(--ride-ink);margin-bottom:5px}
+.prepcard .pp-b{font-size:13px;color:var(--ride-ink);line-height:1.65}
+
+/* 进度卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px}
+.card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:13px 14px}
+.card .k{font-size:12px;color:var(--muted)}
+.card .v{font-size:20px;font-weight:800;color:var(--brand);margin-top:3px}
+.card .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+
+/* 打卡表 */
+.tracker{width:100%;border-collapse:collapse;font-size:12.5px}
+.tracker th,.tracker td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+.tracker th{background:var(--surface-2);font-weight:700}
+.tracker td:first-child{text-align:left;font-weight:600;white-space:nowrap}
+.tracker input[type=checkbox]{width:18px;height:18px;cursor:pointer;accent-color:var(--brand)}
+.tracker input[type=text]{width:100%;min-width:54px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:7px;padding:5px 7px;font-size:12.5px;font-family:inherit}
+.legend{font-size:12.5px;color:var(--muted);margin:4px 0 10px}
+.btn{border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:9px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}
+.btn:active{transform:scale(.97)}
+
+/* ===== 底部标签栏（手机） ===== */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px rgba(16,24,40,.06)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:none;background:none;color:var(--muted);font-size:11px;cursor:pointer;border-radius:11px}
+.tab .ic{font-size:19px;line-height:1}
+.tab.on{color:var(--brand);background:var(--brand-weak)}
+@media(min-width:768px){
+  .tabbar{position:static;box-shadow:none;border-top:none;border-bottom:1px solid var(--line);padding:0;gap:4px}
+  .tab{flex:0 0 auto;flex-direction:row;gap:7px;font-size:13.5px;font-weight:700;padding:13px 18px}
+  .tab .ic{font-size:17px}
+  .tabbar .spacer{flex:1}
+  .content{padding-top:20px}
+}
+.footer-note{font-size:11.5px;color:var(--muted);text-align:center;padding:14px 10px 4px;line-height:1.6}
+
+/* 今日运动头部可点 */
+.ex-hint{font-size:12px;color:var(--brand);font-weight:600;margin-left:4px}
+
+/* ===== 训练弹窗 ===== */
+.modal-mask{position:fixed;inset:0;z-index:60;background:rgba(10,15,22,.55);display:flex;align-items:flex-end;justify-content:center;backdrop-filter:blur(2px)}
+.modal-mask.hidden{display:none}
+@media(min-width:768px){.modal-mask{align-items:center}}
+.modal{width:100%;max-width:460px;background:var(--surface);border-radius:20px 20px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25);animation:slideup .25s ease}
+@media(min-width:768px){.modal{border-radius:20px}}
+@keyframes slideup{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.modal-ex{font-size:17px;font-weight:800;line-height:1.3}
+.modal-prog{font-size:12.5px;color:var(--muted);margin-top:3px}
+.modal-x{width:34px;height:34px;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;font-size:16px;cursor:pointer;color:var(--muted);flex:0 0 auto}
+.modal-x:active{transform:scale(.94)}
+.modal-w{margin-top:12px;font-size:13.5px;color:var(--brand-ink);background:var(--brand-weak);border-radius:10px;padding:8px 12px;font-weight:600}
+.modal-set{margin-top:18px;font-size:36px;font-weight:900;text-align:center;letter-spacing:.5px}
+.modal-reps{text-align:center;font-size:17px;font-weight:800;color:var(--fg);margin-top:2px}
+.modal-tip{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.55;text-align:center}
+.modal-next{margin-top:9px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;color:var(--fg);background:var(--surface-2);border:1px dashed var(--line);border-radius:10px;padding:9px 12px}
+.modal-next.hidden{display:none}
+.modal-next .mn-label{font-size:11px;font-weight:800;color:#fff;background:var(--train-ink);border-radius:6px;padding:2px 7px;letter-spacing:.5px;flex:0 0 auto}
+.modal-next.is-next .mn-label{background:var(--brand-ink)}
+.modal-timer{margin-top:14px;text-align:center;font-size:14px;font-weight:700;color:var(--ride-ink);background:var(--ride-bg);border-radius:12px;padding:11px;min-height:20px}
+.modal-timer.run{color:var(--train-ink);background:var(--train-bg)}
+.modal-actions{margin-top:14px;display:flex;gap:10px}
+.mbtn{flex:1;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;transition:.12s}
+.mbtn:active{transform:scale(.98)}
+.mbtn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.mbtn-primary:disabled{opacity:.55;cursor:default;transform:none}
+.modal-skip{text-align:center;margin-top:9px;font-size:13px;color:var(--muted);cursor:pointer;font-weight:600}
+.modal-skip.hidden{display:none}
+.modal-skip:active{opacity:.6}
+.modal-total{font-size:12px;font-weight:700;color:var(--muted);margin-top:5px;letter-spacing:.4px;display:inline-flex;align-items:center;gap:5px}
+.modal-total::before{content:"⏱";font-size:12px}
+.modal-head-right{display:flex;gap:6px;align-items:flex-start;flex:0 0 auto}
+.modal-voice{width:34px;height:34px;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;font-size:15px;cursor:pointer;color:var(--muted);flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.modal-voice:active{transform:scale(.94)}
+.modal-timer.work{color:var(--brand-ink);background:var(--brand-weak)}
+.modal-timer.hidden{display:none}
+</style>
+</head>
+<body>
+
+<!-- 顶栏 -->
+<header class="appbar">
+  <div class="brand">
+    <div class="logo">🏋️</div>
+    <div>
+      <div class="title">健身指南</div>
+      <div class="sub">男 · 40 岁 · 170 厘米 · 81 公斤</div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <button class="iconbtn" id="themeBtn" title="切换浅色/深色">🌙</button>
+</header>
+
+<!-- 周切换 -->
+<nav class="weekbar" id="weekbar"></nav>
+
+<!-- 内容 -->
+<main class="content">
+
+  <!-- 今日 -->
+  <section class="view" id="view-today">
+    <div class="dayhead" id="dayHead"></div>
+    <div class="block">
+      <p class="bl-h"><span class="em">🍱</span>今日饮食（时间轴）</p>
+      <div class="tl" id="todayDiet"></div>
+      <p class="summary" id="todaySummary"></p>
+    </div>
+    <div class="block" id="exBlockHead" style="cursor:pointer">
+      <p class="bl-h"><span class="em">🏋️</span>今日运动 <span class="ex-hint">👆 点我打开训练器</span></p>
+      <div id="todayEx"></div>
+    </div>
+    <div class="walks" id="todayWalks"></div>
+  </section>
+
+  <!-- 一周 -->
+  <section class="view hidden" id="view-week">
+    <h2 class="h2">本周总览</h2>
+    <p class="p" style="color:var(--muted);margin-top:0">点任意一天，跳到「今日」查看完整饮食与动作。</p>
+    <div class="grid" id="weekGrid"></div>
+  </section>
+
+  <!-- 知识 -->
+  <section class="view hidden" id="view-know">
+    <h2 class="h2">方法论与原理</h2>
+
+    <h3 class="h3">一、体型判断与目标</h3>
+    <p class="p">身体质量指数 28.0，站在「超重 / 肥胖」临界线，体脂率大概率偏高。<b>首要目标不是练出大块肌肉，而是减脂、在减脂中保住肌肉</b>——肌肉掉得少，代谢才不掉、反弹才少。轻器械（11 公斤 哑铃）对增肌不是瓶颈，对「保肌、维持训练量」完全够用。</p>
+    <p class="p">合理节奏：每周减 1.5–2.5% 体重为健康区间。81 公斤 起步，分阶：<b>81 → 75 → 70 →（可选）65 公斤</b>。别预期两三月出腹肌。</p>
+    <div class="star">★ 40 岁提醒：减重速度比年轻人慢一点正常，<b>不要靠「再少吃」硬砸</b>，否则基础代谢崩、反弹更狠。以「能坚持 3 个月以上」为第一原则。</div>
+
+    <h3 class="h3">二、每周安排总览（3 练、3 骑、1 休）</h3>
+    <p class="p">按方法三分化：胸 / 背 / 腿彼此独立不同天，大肌群约 9 组、小肌群约 6 组，每次 1–1.5 小时。其余 3 天（周二 / 四 / 六）骑车有氧，周日唯一休息日。日常散步算日常活动消耗。</p>
+
+    <h3 class="h3">三、轻器械下的渐进超负荷（关键）</h3>
+    <p class="p">11 公斤 是天花板，加不了重量时，靠<b>变式、次数、节奏</b>继续进步：同一动作加到目标次数上限 → 仍轻松 → 换更难变式，而非硬加重量。</p>
+    <div class="note"><b>配重原则（每天只换 1–2 次重）：</b>11 公斤 = 你单手可持最大，双手动作每手各一（胸前 / 过头可抱双只共 22 公斤）。每天固定用 11 公斤 做主项、一档轻哑铃（约 5 公斤，做侧平举 / 后束 / 肩外旋等小肌群），腿日仅 11 公斤。轻哑铃全天固定一档，避免来回调重。</div>
+
+    <h3 class="h3">四、饮食方案（减脂 · 方法论）</h3>
+    <p class="p"><b>4.1 当前执行版（以训练日为例 · 实测营养）</b></p>
+    <table class="kvtable">
+      <tr><th>餐</th><th>内容</th><th>蛋白</th><th>脂肪</th><th>碳水</th><th>热量</th></tr>
+      <tr><td>早</td><td><span class="fc fc-pro">2 个鸡蛋</span><span class="fc fc-pro">250 毫升牛奶</span><span class="fc fc-carb">麦片 5 勺（50 克）</span></td><td>~28</td><td>~20</td><td>~40</td><td>~478</td></tr>
+      <tr><td>午</td><td><span class="fc fc-carb">150 克糙米饭</span><span class="fc fc-pro">130 克鸡胸肉</span><span class="fc fc-fat">花生 15 克</span><span class="fc fc-veg">黄瓜 1 根</span></td><td>~50</td><td>~13</td><td>~43</td><td>~497</td></tr>
+      <tr><td>练前</td><td><span class="fc fc-carb">150 克糙米饭</span><span class="fc fc-pro">130 克鸡胸肉</span><span class="fc fc-fat">花生 15 克</span></td><td>~48</td><td>~13</td><td>~37</td><td>~468</td></tr>
+      <tr><td>练后</td><td><span class="fc fc-pro">乳清蛋白粉 60 克</span><span class="fc fc-carb">麦片 2 勺（20 克）</span><span class="fc fc-veg">黄瓜 1 根</span></td><td>~47</td><td>~5</td><td>~12</td><td>~332</td></tr>
+      <tr><td>补脂</td><td><span class="fc fc-fat">花生 15 克</span></td><td>~4</td><td>~7</td><td>~2</td><td>~85</td></tr>
+      <tr><td><b>合计</b></td><td>—</td><td><b>~177</b></td><td><b>~59</b></td><td><b>~150</b></td><td><b>~1861</b></td></tr>
+    </table>
+    <div class="note">训练日 ≈1861 大卡，相对一天总消耗（≈2600）缺口约 28%（你选低热量优先，已超方法 20% 舒适线；脂肪 59 克 略低于保底 73 克、蛋白 177 克 充裕）；<b>碳水 150 克 远未超上限（≈314 克）</b>。骑车日 ≈1987 大卡（蛋白 ~150 / 脂肪 ~75 / 碳水 ~179；周二缺口 17% / 周四 22% / 周六 28%）；周日基础餐 ≈1559，可自由吃到 2500 内。</div>
+
+    <p class="p"><b>4.2 重排原则（方法铁律）</b></p>
+    <ul class="ul">
+      <li><b>蛋白保底 1.8 克/公斤 ≈ 146 克</b>：保留蛋奶、鸡胸、粉；</li>
+      <li><b>脂肪保底 0.9 克/公斤 ≈ 73 克</b>：用花生补足（每餐拌一勺 15 克、睡前花生）；</li>
+      <li><b>缺口只调碳水</b>，落在 10–20%（约 2000–2050 大卡）。<span style="color:var(--warn)">你当前执行因低热量优先，部分日缺口达 22–28%，已超此舒适线；若掉肌肉或乏力，优先加日常活动消耗或微调碳水，勿再减。</span></li>
+      <li><b>练后餐 = 全天最大碳水 40–50%、30–50 克 蛋白、脂肪 &lt;20 克，半小时内吃</b>。<span style="color:var(--warn)">当前执行版因去香蕉、练后仅麦片 2 勺，练后碳水占比约 8%，明显低于此目标；若想保肌更稳，练后麦片可加到 4 勺。</span></li>
+    </ul>
+
+    <p class="p"><b>4.3 为什么练后必须吃碳水（你这个作息的关键）</b></p>
+    <p class="p">你<b>晚 9 点练完</b>，之前练完只喝粉——身体刚耗尽糖原，却只给蛋白不给碳水：① 肌糖原恢复慢，周三 / 周五训练状态会掉；② 皮质醇偏高下掉肌肉风险大；③ 睡前容易饿、暴食。按方法：练后半小时内吃粉、麦片这类「快碳、蛋白」，恢复快、保肌好。</p>
+
+    <p class="p"><b>4.4 试吃两周判据（唯一调整旋钮 = 碳水 ±0.3–0.5 克/公斤）</b></p>
+    <table class="kvtable">
+      <tr><th>两周体重变化</th><th>判断</th><th>操作</th></tr>
+      <tr><td>降 1.5–2.5%</td><td>合适</td><td>维持当前配合</td></tr>
+      <tr><td>几乎不掉</td><td>平衡点</td><td>练日麦片 加 20 克 或午餐糙米 加 50 克</td></tr>
+      <tr><td>降 &gt;3–4%</td><td>缺口过大</td><td>练后麦片加量 / 加餐麦片 加 30 克</td></tr>
+    </table>
+
+    <h3 class="h3">五、平台期自查（减不动时按此排查）</h3>
+    <p class="p">方法定义：<b>平台期 = 体重一两周不降</b>（非两三天）。核心论断：绝大多数减不动是「执行不了方案」，不是方案错。逐项查：是否定量还是靠感觉、是否错录混合食物、是否无意识脂肪超标、是否故意「干净饮食」致脂肪不足、计划有氧又少做、爱吃水果不置换主食、是否在外就餐乱吃、是否经常喝酒、大体重每降 10 公斤 基础代谢降 100–150 大卡。</p>
+
+    <h3 class="h3">六、减脂进度原理（为什么 81→65 要约 10–11 个月）</h3>
+    <p class="p">按当前方案：训练日缺口 ~28%、骑车日缺口 17–28%、周日自由吃，<b>周赤字≈3900 大卡</b>。1 公斤 纯脂肪≈7700 大卡 → 瘦 1 公斤 脂肪约 2.5–3 周。但从 81 到 65 共 16 公斤，不能简单乘：</p>
+    <ul class="ul">
+      <li><b>代谢随体重下降而掉</b>：81 公斤 时一天总消耗≈2500，到 65 公斤 时基础代谢 从 1628 降到 ~1518。同样吃，赤字腰斩，必须周期性把碳水再降 0.3–0.5 克/公斤 保持节奏。</li>
+      <li><b>体重秤≠脂肪</b>：你减脂、练薄肌同步，肌肉略长抵消脂肪掉的量，腰围 / 镜子比秤更准。</li>
+      <li><b>前快后慢</b>：开头糖原耗竭带掉 1–2 公斤 水重（非脂肪），稳定期才是 ~1 公斤/2.5–3 周。</li>
+    </ul>
+    <div class="star">★ 别为快去硬砸热量（缺口&gt;20% 会掉肌肉、崩代谢、反弹）。你现在执行缺口普遍 22–28%（已超 20% 健康线），是你选的低热量优先；若掉肌肉或乏力，优先加日常活动消耗（多走 / 多骑）或微调碳水，不是再少吃。</div>
+
+    <h3 class="h3">七、边界与就医提醒</h3>
+    <ul class="ul">
+      <li>本指南 = 科学健身科普，<b>不是医疗 / 康复建议</b>。急性伤痛、不明疼痛、康复训练 → 康复师 / 医生。</li>
+      <li>病理饮食（糖尿病 / 肾病限蛋白 / 服药影响体重）→ 遵医嘱。</li>
+      <li>40 岁补充：久未系统运动、有高血压 / 心肺 / 关节旧患，开始计划前建议体检。训练中胸痛、眩晕、关节持续刺痛，立即停止就医。</li>
+    </ul>
+    <div class="quote">方法来源：B站 UP主「颠覆宇宙的奇葩」（昵称「好人松松」）12 个健身视频 语音识别转写 → 知识蒸馏 →「好人松松健身指南」方法体系。本页为该方法在「哑铃、自重三分化」约束下的个人化落地版。「135」= 周一 / 三 / 五 训练日；哑铃按「单手 11 公斤 已吃力」为上限。你晚上骑车无日照，维生素D3 全靠补剂。</div>
+  </section>
+
+  <!-- 我的 -->
+  <section class="view hidden" id="view-mine">
+    <h2 class="h2">我的 · 备餐与补剂</h2>
+
+    <div class="prepcard">
+      <div class="pp-h">每周固定备餐份（一次备好，吃时取用）</div>
+      <div class="pp-b">每份 = <b>150 克糙米饭（熟）</b> + <b>130 克鸡胸肉（熟）</b>。一周备约 17 份（训练日每日 3 份：午 / 晚 / 练前；骑车日每日 2 份：午 / 晚；周日 2 份：午 / 晚），冷藏或冷冻，吃时加热。花生统一 15 克，黄瓜：午、晚各 1 根（训练日练后加 1 根）。</div>
+    </div>
+
+    <div class="block" style="margin-top:14px">
+      <p class="bl-h"><span class="em">💊</span>每日补剂时间表（全中文）</p>
+      <table class="kvtable">
+        <tr><th>时间</th><th>补剂</th><th>说明</th></tr>
+        <tr><td>早（7:00 随早餐脂肪）</td><td>维生素D3 与 钙片 与 鱼油 2 粒 与 叶黄素 与 肌酸</td><td>肌酸每天固定（休息日也吃，可随早餐）；鱼油随含脂餐吸收好</td></tr>
+        <tr><td>练后（训练日 21:00）</td><td>蛋白粉 60 克</td><td>已在练后餐里；休息日可不喝</td></tr>
+        <tr><td>23:00（睡前）</td><td>甘氨酸镁</td><td>助眠放松、帮恢复；与钙错开（钙在早）</td></tr>
+      </table>
+      <div class="note" style="margin-top:8px">你是<b>晚上骑车（20:00），没有日照</b> → 维生素D3 全靠补剂，这一步必要，不是可有可无。钙和镁分早晚吃，吸收更稳。</div>
+    </div>
+
+    <h3 class="h3">进度追踪</h3>
+    <div class="cards">
+      <div class="card"><div class="k">减 1 公斤 脂肪</div><div class="v">~2.5–3 周</div><div class="s">周赤字≈3900 大卡</div></div>
+      <div class="card"><div class="k">81 → 65</div><div class="v">~10–11 月</div><div class="s">大概率明年春夏</div></div>
+      <div class="card"><div class="k">健康 身体质量指数</div><div class="v">≈65 公斤</div><div class="s">身体质量指数 22.5（正常）</div></div>
+    </div>
+    <div class="star">★ 进度原理：① 体重秤≠脂肪，腰围 / 镜子比秤更准；② 前两周掉得快是水分，稳定期才是 ~1 公斤/2.5–3 周；③ <b>越轻掉越慢</b>——体重下降时代谢同步降，需周期性把碳水再降 0.3–0.5 克/公斤 才能保持节奏。</div>
+
+    <h3 class="h3">每周打卡（可选 · 本地保存）</h3>
+    <p class="legend">勾选每日完成项；体重每周固定一天早起空腹记录一次。不强迫，想记就记。</p>
+    <table class="tracker" id="trackTable"></table>
+
+    <h3 class="h3">双周体重 / 腰围记录（每两周回填）</h3>
+    <p class="legend">体重以两周看趋势，两三天波动是噪声。</p>
+    <table class="tracker" id="logTable"></table>
+    <div class="note" style="margin-top:8px">判据：两周降 1.5–2.5% 维持；几乎不掉 → 碳水再降 0.3–0.5 克/公斤；降 &gt;3–4% → 加点碳水。</div>
+    <div style="margin-top:10px;display:flex;gap:8px">
+      <button class="btn" id="saveLog">保存记录</button>
+      <button class="btn" id="clearLog">清空打卡</button>
+    </div>
+    <p class="footer-note">方法来源：B站 UP主「颠覆宇宙的奇葩」（昵称「好人松松」）。本应用为「哑铃、自重三分化」个人化落地版，非医疗建议。</p>
+  </section>
+
+</main>
+
+<!-- 底部标签栏 -->
+<nav class="tabbar" id="tabbar">
+  <button class="tab on" data-view="today"><span class="ic">📅</span>今日</button>
+  <button class="tab" data-view="week"><span class="ic">🗓️</span>一周</button>
+  <button class="tab" data-view="know"><span class="ic">📖</span>知识</button>
+  <button class="tab" data-view="mine"><span class="ic">👤</span>我的</button>
+</nav>
+
+<!-- 训练弹窗 -->
+<div class="modal-mask hidden" id="exModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-label="今日训练器">
+    <div class="modal-head">
+      <div>
+        <div class="modal-ex" id="exName"></div>
+        <div class="modal-prog" id="exProg"></div>
+        <div class="modal-total" id="exTotal">总时长 00:00</div>
+      </div>
+      <div class="modal-head-right">
+        <button class="modal-voice" id="exVoice" aria-label="语音播报开关">🔊</button>
+        <button class="modal-x" id="exClose" aria-label="关闭">✕</button>
+      </div>
+    </div>
+    <div class="modal-w" id="exWeight"></div>
+    <div class="modal-set" id="exSet"></div>
+    <div class="modal-reps" id="exReps"></div>
+    <div class="modal-tip" id="exTip"></div>
+    <div class="modal-next hidden" id="exNext"></div>
+    <div class="modal-timer" id="exTimer"></div>
+    <div class="modal-actions">
+      <button class="mbtn mbtn-primary" id="exDone">完成本组</button>
+    </div>
+    <div class="modal-skip hidden" id="exSkip">跳过休息 ▶</div>
+  </div>
+</div>
+
+<script>
+/* ===== 日数据（真实执行版） ===== */
+var C = {carb:"碳水",pro:"蛋白",fat:"脂肪",veg:"蔬菜"};
+function f(t,type){return '<span class="fc fc-'+type+'">'+t+'</span>';}
+var days = {
+  mon:{name:"周一 · 推日",sub:"胸 · 肩前中束 · 肱三头",type:"tr",kcal:"约 1861 大卡",def:"缺口 28%",
+    diet:[{t:"7:00",m:"早",ride:false,f:[f("2 个鸡蛋","pro"),f("250 毫升牛奶","pro"),f("麦片 5 勺（50 克）","carb")],k:"~478"},
+      {t:"12:00",m:"午",ride:false,f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat"),f("黄瓜 1 根","veg")],k:"~498"},
+      {t:"19:30",m:"练前",ride:false,f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat")],k:"~468"},
+      {t:"21:00",m:"练后",ride:false,f:[f("乳清蛋白粉 60 克","pro"),f("麦片 2 勺（20 克）","carb"),f("黄瓜 1 根","veg")],k:"~332"},
+      {t:"23:00",m:"补脂",ride:false,f:[f("花生 15 克","fat")],k:"~85"}],
+    summary:"合计 蛋白 ~177 / 脂肪 ~59 / 碳水 ~150 ≈ 1861 大卡 ｜ 练后碳水约 12 克（麦片 2 勺）占全天约 8%，明显低于方法 40–50% 目标（练后仅麦片 2 勺、快碳偏少所致）；脂肪 59 克 低于保底 73 克（差 14 克，可睡前花生回 20 克 或练后麦片加到 4 勺补）；蛋白 177 克（2.2 克/公斤）充裕。",
+    ex:{rows:[["哑铃卧推（地板或凳）","11 公斤（双手各一）","3×10–12","3 分钟","胸主项；有凳用凳，无凳地板推也有效"],
+      ["上斜哑铃推举","11 公斤","3×10–12","3 分钟","练上胸；凳调上斜或地板一侧垫高"],
+      ["哑铃飞鸟（顶峰收缩 2 秒）","11 公斤","3×12–15","2 分钟","胸外沿；加重顶峰停顿弥补力臂变化"],
+      ["站/坐姿哑铃推举","11 公斤","3×10–12","2 分钟","肩前/中束王牌"],
+      ["哑铃侧平举","5 公斤（轻档）","3×12–15","2 分钟","中束；大臂外旋走肩甲面、抬过水平、不超 60°"],
+      ["哑铃过顶臂屈伸","11 公斤","3×12–15","2 分钟","三头；比中立位多增约 4 成"],
+      ["凳上臂屈伸（脚踩地）","自重","2×10–12","2 分钟","三头自重；脚踩地降难度，腿伸直加难"]]},
+    walks:"🚶 步行：早起后 / 午餐后 / 晚餐后 各 30 分（日常活动消耗）"},
+
+  tue:{name:"周二 · 轻松骑",sub:"有氧恢复",type:"act",kcal:"约 1987 大卡",def:"缺口 17%",
+    diet:[{t:"7:00",m:"早",f:[f("2 个鸡蛋","pro"),f("250 毫升牛奶","pro"),f("麦片 5 勺（50 克）","carb")],k:"~478"},
+      {t:"12:00",m:"午",f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat"),f("黄瓜 1 根","veg")],k:"~498"},
+      {t:"15:00",m:"加餐",f:[f("麦片 5 勺（50 克）","carb"),f("花生 15 克","fat")],k:"~269"},
+      {t:"18:30",m:"晚",f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat"),f("黄瓜 1 根","veg")],k:"~498"},
+      {t:"19:30",m:"骑行前",ride:true,f:[f("麦片 2 勺（20 克）","carb"),f("花生 15 克","fat")],k:"~159"},
+      {t:"23:00",m:"补脂",f:[f("花生 15 克","fat")],k:"~85"}],
+    summary:"合计 蛋白 ~150 / 脂肪 ~75 / 碳水 ~179 ≈ 1987 大卡 ｜ 骑车日恢复有氧（周二约耗 250 大卡）；脂肪 75 克 略超保底 73 克（花生 5 处）；蛋白 150 克（1.85 克/公斤）接近 1.8 目标；缺口约 17%。",
+    ex:{note:"<b>20:00 骑行开始</b>（晚餐 18:30 后）。中低强度骑行 30–45 分，心率 ~110–130（能聊天）；平路/缓坡，低冲击促恢复。骑行前 19:30 已吃麦片 2 勺（20 克）、花生 15 克 作补给。"},
+    walks:"🚶 步行：早起后 / 午餐后 / 晚餐后 各 30 分（晚饭后那次可改<b>爬楼梯 10–15 层</b>提消耗）"},
+
+  wed:{name:"周三 · 拉日",sub:"背 · 肱二头 · 后束",type:"tr",kcal:"约 1861 大卡",def:"缺口 28%",
+    diet:[{t:"7:00",m:"早",f:[f("2 个鸡蛋","pro"),f("250 毫升牛奶","pro"),f("麦片 5 勺（50 克）","carb")],k:"~478"},
+      {t:"12:00",m:"午",f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat"),f("黄瓜 1 根","veg")],k:"~498"},
+      {t:"19:30",m:"练前",f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat")],k:"~468"},
+      {t:"21:00",m:"练后",f:[f("乳清蛋白粉 60 克","pro"),f("麦片 2 勺（20 克）","carb"),f("黄瓜 1 根","veg")],k:"~332"},
+      {t:"23:00",m:"补脂",f:[f("花生 15 克","fat")],k:"~85"}],
+    summary:"合计 蛋白 ~177 / 脂肪 ~59 / 碳水 ~150 ≈ 1861 大卡 ｜ 练后碳水约 12 克（麦片 2 勺）占全天约 8%，明显低于方法 40–50% 目标；脂肪 59 克 低于保底 73 克（可睡前花生回 20 克 或练后麦片加到 4 勺补）；蛋白 177 克（2.2 克/公斤）充裕。",
+    ex:{rows:[["单臂哑铃划船（俯身）","11 公斤（单手）","3×10–12/侧","3 分钟","背厚（开肘）；脊柱中立、肘贴身"],
+      ["自重反向划船","自重","3×10–12","2 分钟","背宽；桌下/稳固物，身体斜 45°，脚越靠前越难"],
+      ["哑铃俯身反向飞鸟","5 公斤（轻档）","3×15","2 分钟","后束、上背；轻重量、慢"],
+      ["哑铃二头弯举","11 公斤","3×10–12","2 分钟","二头；前半程是后半程效率 2.6×，务必全程、慢落"],
+      ["锤式弯举（对握）","11 公斤","3×10–12","2 分钟","二头、肱肌"],
+      ["侧卧哑铃肩外旋","5 公斤（轻档）","2×15/侧","1.5 分钟","肩袖（面拉替代），护肩必做"],
+      ["超人（俯卧背伸展）","自重","2×15","1.5 分钟","下背；慢起慢落"]]},
+    walks:"🚶 步行：早起后 / 午餐后 / 晚餐后 各 30 分"},
+
+  thu:{name:"周四 · 中等骑",sub:"有氧、轻核心",type:"act",kcal:"约 1987 大卡",def:"缺口 22%",
+    diet:[{t:"7:00",m:"早",f:[f("2 个鸡蛋","pro"),f("250 毫升牛奶","pro"),f("麦片 5 勺（50 克）","carb")],k:"~478"},
+      {t:"12:00",m:"午",f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat"),f("黄瓜 1 根","veg")],k:"~498"},
+      {t:"15:00",m:"加餐",f:[f("麦片 5 勺（50 克）","carb"),f("花生 15 克","fat")],k:"~269"},
+      {t:"18:30",m:"晚",f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat"),f("黄瓜 1 根","veg")],k:"~498"},
+      {t:"19:30",m:"骑行前",ride:true,f:[f("麦片 2 勺（20 克）","carb"),f("花生 15 克","fat")],k:"~159"},
+      {t:"23:00",m:"补脂",f:[f("花生 15 克","fat")],k:"~85"}],
+    summary:"合计 蛋白 ~150 / 脂肪 ~75 / 碳水 ~179 ≈ 1987 大卡 ｜ 同轻松骑营养结构；本日额外补轻核心、拉伸；缺口约 22%。",
+    ex:{note:"<b>20:00 骑行开始</b>（晚餐 18:30 后）。骑行 40 分（心率 ~110–130）→ 回家后做轻核心：死虫 / 鸟狗 各 2×12 → 拉伸 10 分。骑行前 19:30 已吃麦片 2 勺（20 克）、花生 15 克。"},
+    walks:"🚶 步行：早起后 / 午餐后 / 晚餐后 各 30 分（晚饭后可改<b>爬楼梯</b>）"},
+
+  fri:{name:"周五 · 腿日",sub:"腿 · 臀 · 核心",type:"tr",kcal:"约 1861 大卡",def:"缺口 28%",
+    diet:[{t:"7:00",m:"早",f:[f("2 个鸡蛋","pro"),f("250 毫升牛奶","pro"),f("麦片 5 勺（50 克）","carb")],k:"~478"},
+      {t:"12:00",m:"午",f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat"),f("黄瓜 1 根","veg")],k:"~498"},
+      {t:"19:30",m:"练前",f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat")],k:"~468"},
+      {t:"21:00",m:"练后",f:[f("乳清蛋白粉 60 克","pro"),f("麦片 2 勺（20 克）","carb"),f("黄瓜 1 根","veg")],k:"~332"},
+      {t:"23:00",m:"补脂",f:[f("花生 15 克","fat")],k:"~85"}],
+    summary:"合计 蛋白 ~177 / 脂肪 ~59 / 碳水 ~150 ≈ 1861 大卡 ｜ 练后碳水约 12 克（麦片 2 勺）占全天约 8%，明显低于方法 40–50% 目标；脂肪 59 克 低于保底 73 克（可睡前花生回 20 克 或练后麦片加到 4 勺补）；蛋白 177 克（2.2 克/公斤）充裕。",
+    ex:{rows:[["哑铃高脚杯深蹲","11 公斤（抱一只）","3×12–15","3 分钟","腿主项；更重可抱双只（共 22 公斤）"],
+      ["哑铃罗马尼亚硬拉","11 公斤（可双手各一=22 公斤）","3×10–12","3 分钟","臀腿后链；核心收紧护腰、微屈膝"],
+      ["保加利亚分腿蹲","11 公斤（手持一只）","3×10–12/侧","3 分钟","单腿增难；后脚垫凳"],
+      ["哑铃单腿硬拉","11 公斤（单手）","2×10/侧","2 分钟","臀、平衡；微屈膝、慢"],
+      ["站姿提踵","11 公斤","3×15–20","1.5 分钟","小腿；可单脚持一只"],
+      ["臀桥","11 公斤","3×15","1.5 分钟","臀"],
+      ["平板支撑","自重","3×45–60 秒","1.5 分钟","核心；塌腰即停"],
+      ["仰卧抬腿","自重","3×12","1.5 分钟","下腹；腰贴地"],
+      ["俄罗斯转体","自重（或抱一只 11 公斤）","3×15/侧","1.5 分钟","核心旋转"]]},
+    walks:"🚶 步行：早起后 / 午餐后 / 晚餐后 各 30 分"},
+
+  sat:{name:"周六 · 长距离骑",sub:"长距离有氧",type:"act",kcal:"约 1987 大卡",def:"缺口 28%",
+    diet:[{t:"7:00",m:"早",f:[f("2 个鸡蛋","pro"),f("250 毫升牛奶","pro"),f("麦片 5 勺（50 克）","carb")],k:"~478"},
+      {t:"12:00",m:"午",f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat"),f("黄瓜 1 根","veg")],k:"~498"},
+      {t:"15:00",m:"加餐",f:[f("麦片 5 勺（50 克）","carb"),f("花生 15 克","fat")],k:"~269"},
+      {t:"18:30",m:"晚",f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat"),f("黄瓜 1 根","veg")],k:"~498"},
+      {t:"19:30",m:"骑行前",ride:true,f:[f("麦片 2 勺（20 克）","carb"),f("花生 15 克","fat")],k:"~159"},
+      {t:"23:00",m:"补脂",f:[f("花生 15 克","fat")],k:"~85"}],
+    summary:"合计 蛋白 ~150 / 脂肪 ~75 / 碳水 ~179 ≈ 1987 大卡 ｜ 同轻松骑/中等骑营养结构；本日骑行量最大，缺口约 28%（偏高，若长距离骑乏力，骑行前麦片加到 3–4 勺）。",
+    ex:{note:"<b>20:00 骑行开始</b>（晚餐 18:30 后）。长距离骑行 60 分以上（户外/绿道，可含坡），日常活动消耗大头、有氧量；注意你晚上骑、无日照，维生素D3 靠补剂。骑行前 19:30 已吃麦片 2 勺（20 克）、花生 15 克。"},
+    walks:"🚶 步行：早起后 / 午餐后 / 晚餐后 各 30 分"},
+
+  sun:{name:"周日 · 休息日",sub:"完全休息",type:"rs",kcal:"自由吃",def:"不超 ~2500 大卡",
+    diet:[{t:"7:00",m:"早",f:[f("2 个鸡蛋","pro"),f("250 毫升牛奶","pro"),f("麦片 5 勺（50 克）","carb")],k:"~478"},
+      {t:"12:00",m:"午",f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat"),f("黄瓜 1 根","veg")],k:"~498"},
+      {t:"18:30",m:"晚",f:[f("150 克糙米饭","carb"),f("130 克鸡胸肉","pro"),f("花生 15 克","fat"),f("黄瓜 1 根","veg")],k:"~498"},
+      {t:"23:00",m:"补脂",f:[f("花生 15 克","fat")],k:"~85"}],
+    summary:"基础固定餐 ≈ 1559 大卡（早、午/晚固定备餐份、睡前花生 15 克）；<b>自由吃可补到维持热量 ≈2500 大卡内</b>，优先补蛋白（如加蛋/奶）与脂肪，不必刻意少吃。",
+    ex:{note:"完全休息 / 轻度拉伸 / 散步。每周唯一休息日，状态差别硬撑。"},
+    walks:"🚶 步行：早起后 / 午餐后 / 晚餐后 各 30 分（休息日也走，算日常活动消耗）"}
+};
+var order = ["mon","tue","wed","thu","fri","sat","sun"];
+var label = {mon:"周一",tue:"周二",wed:"周三",thu:"周四",fri:"周五",sat:"周六",sun:"周日"};
+var currentKey = "mon";
+
+/* ===== 渲染 ===== */
+function dietHTML(d){
+  return d.diet.map(function(n){
+    return '<div class="meal'+(n.ride?' ride':'')+'"><span class="dot"></span>'+
+      '<div class="meal-time">'+n.t+'</div>'+
+      '<div class="meal-name">'+n.m+'</div>'+
+      '<div class="chips">'+n.f.join('')+'</div>'+
+      '<div class="meal-kcal">'+n.k+' 大卡</div></div>';
+  }).join('');
+}
+function exHTML(d){
+  var e=d.ex, h='';
+  if(e.rows){
+    h+='<div class="ex">'+e.rows.map(function(r){
+      return '<div class="row"><div class="nm">'+r[0]+'</div>'+
+        '<div class="meta"><span class="mtag w">'+r[1]+'</span><span class="mtag">'+r[2]+'</span><span class="mtag">休 '+r[3]+'</span></div>'+
+        '<div class="tip">'+r[4]+'</div></div>';
+    }).join('')+'</div>';
+  }
+  if(e.note){ var nc=(d.type==='rs')?'restnote':'ridenote'; h+='<div class="'+nc+'">'+e.note+'</div>'; }
+  return h;
+}
+function renderToday(key){
+  var d=days[key];
+  currentKey=key;
+  var th=document.getElementById('dayHead');
+  th.innerHTML='<div><div class="dt">'+d.name+'</div></div>'+
+    '<span class="tagk '+d.type+'">'+label[key]+' · '+d.sub+'</span>'+
+    '<div class="kcal"><b>'+d.kcal+'</b><span class="deficit">'+d.def+'</span></div>';
+  document.getElementById('todayDiet').innerHTML=dietHTML(d);
+  document.getElementById('todaySummary').innerHTML=d.summary;
+  document.getElementById('todayEx').innerHTML=exHTML(d);
+  document.getElementById('todayWalks').innerHTML=d.walks;
+  // 周切换高亮
+  document.querySelectorAll('.wchip').forEach(function(c){c.classList.toggle('on',c.dataset.k===key);});
+  document.querySelectorAll('.wchip').forEach(function(c){c.scrollIntoView({inline:'center',block:'nearest'});});
+}
+function renderWeek(){
+  var g=document.getElementById('weekGrid');
+  g.innerHTML=order.map(function(k){
+    var d=days[k];
+    var x = d.ex.rows ? ('运动：'+d.ex.rows.length+' 个动作') : ('运动：'+ (d.type==='rs'?'休息':'骑行有氧'));
+    return '<div class="daymini '+d.type+'" data-k="'+k+'"><div class="dm-h"><b>'+d.name+'</b><span class="dm-k">'+d.kcal+'</span></div>'+
+      '<div class="dm-x">'+x+'</div></div>';
+  }).join('');
+  g.querySelectorAll('.daymini').forEach(function(c){
+    c.onclick=function(){switchView('today');renderToday(c.dataset.k);};
+  });
+}
+function renderWeekbar(){
+  var w=document.getElementById('weekbar');
+  w.innerHTML=order.map(function(k){
+    var d=days[k];
+    return '<div class="wchip '+d.type+'" data-k="'+k+'"><b>'+label[k]+'</b><span>'+d.sub+'</span></div>';
+  }).join('');
+  w.querySelectorAll('.wchip').forEach(function(c){
+    c.onclick=function(){switchView('today');renderToday(c.dataset.k);};
+  });
+}
+
+/* ===== 视图切换 ===== */
+function switchView(v){
+  ['today','week','know','mine'].forEach(function(x){
+    document.getElementById('view-'+x).classList.toggle('hidden',x!==v);
+  });
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.view===v);});
+  window.scrollTo(0,0);
+}
+
+/* ===== 训练弹窗（点「今日运动」打开，逐项 + 3 分钟休息计时） ===== */
+var exState=null, exTimer=null, exTotalTimer=null, exWorkTimer=null, exElapsed=0, exWorkElapsed=0;
+var exMuted=false; try{ exMuted=(localStorage.getItem('jf_voice')==='off'); }catch(e){}
+function parseSet(s){
+  var m=String(s).match(/^(\d+)\s*×\s*(.+)$/);
+  if(!m) return {sets:1,reps:String(s)};
+  return {sets:parseInt(m[1],10),reps:m[2]};
+}
+function repsText(r){
+  if(/秒$/.test(r)) return r;                 // 45–60 秒
+  if(/侧$/.test(r)) return r.replace('侧',' 个/侧').replace('/',''); // 10–12/侧 → 10–12 个/侧
+  return r+' 个';
+}
+function nextExInfo(){
+  if(!exState || !exState.rows) return null;
+  var rows=exState.rows, total=rows.length;
+  var p=parseSet(rows[exState.ei][2]);
+  if(exState.si+1 < p.sets){
+    return {name:rows[exState.ei][0], set:exState.si+2, same:true};
+  }
+  if(exState.ei+1 < total){
+    return {name:rows[exState.ei+1][0], set:1, same:false};
+  }
+  return null; // 全部动作最后一组之后
+}
+function renderNext(){
+  var el=document.getElementById('exNext');
+  var n=nextExInfo();
+  if(!n){ el.classList.add('hidden'); return; }
+  el.classList.remove('hidden');
+  if(n.same){
+    el.className='modal-next';
+    el.innerHTML='<span class="mn-label">下一组</span><span>'+n.name+' · 第 '+n.set+' 组</span>';
+  }else{
+    el.className='modal-next is-next';
+    el.innerHTML='<span class="mn-label">下一动作</span><span>'+n.name+'</span>';
+  }
+}
+function fmtTime(s){var m=Math.floor(s/60),ss=s%60;return (m<10?'0':'')+m+':'+(ss<10?'0':'')+ss;}
+function speak(text){
+  if(exMuted) return;
+  if(!('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='zh-CN'; u.rate=1.02; u.pitch=1; u.volume=1;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function speakStep(r, si){
+  var p=parseSet(r[2]);
+  var rt=p.reps.replace('侧','每侧').replace('/','').replace('–','到');
+  speak(r[0]+'，第 '+(si+1)+' 组，'+rt);
+}
+function openExModal(key){
+  var d=days[key];
+  exState={key:key};
+  var modal=document.getElementById('exModal');
+  var done=document.getElementById('exDone');
+  var skip=document.getElementById('exSkip');
+  document.body.style.overflow='hidden';
+  if(!d.ex.rows){ // 骑行日 / 休息日：只读说明
+    document.getElementById('exName').textContent=d.name+' · 今日运动';
+    document.getElementById('exProg').textContent='本日无力量动作';
+    document.getElementById('exWeight').textContent='';
+    document.getElementById('exSet').textContent='';
+    document.getElementById('exReps').textContent='';
+    document.getElementById('exTip').textContent=(d.ex.note||'本日安排：'+(d.type==='rs'?'休息日，轻拉伸 / 散步':'骑行有氧，见下方说明'));
+    document.getElementById('exTotal').style.visibility='hidden';
+    document.getElementById('exNext').classList.add('hidden');
+    var t=document.getElementById('exTimer'); t.className='modal-timer'; t.textContent='';
+    done.classList.remove('hidden'); done.textContent='关闭'; done.disabled=false;
+    done.onclick=closeExModal; skip.classList.add('hidden');
+    modal.classList.remove('hidden');
+    speak(d.name+'，本日无力量动作');
+    return;
+  }
+  exState.rows=d.ex.rows; exState.ei=0; exState.si=0;
+  exElapsed=0;
+  var tot=document.getElementById('exTotal'); tot.style.visibility='visible'; tot.textContent='总时长 '+fmtTime(0);
+  if(exTotalTimer){clearInterval(exTotalTimer);exTotalTimer=null;}
+  exTotalTimer=setInterval(function(){ exElapsed++; tot.textContent='总时长 '+fmtTime(exElapsed); },1000);
+  done.classList.remove('hidden');
+  renderExStep();
+  speak('开始训练，共 '+d.ex.rows.length+' 个动作');
+  modal.classList.remove('hidden');
+}
+function renderExStep(){
+  if(exTimer){clearInterval(exTimer);exTimer=null;}
+  if(exWorkTimer){clearInterval(exWorkTimer);exWorkTimer=null;}
+  var d=days[exState.key], r=exState.rows[exState.ei], total=exState.rows.length;
+  document.getElementById('exName').textContent=r[0];
+  document.getElementById('exProg').textContent='动作 '+(exState.ei+1)+' / '+total;
+  document.getElementById('exWeight').textContent='配重：'+r[1];
+  document.getElementById('exSet').textContent='第 '+(exState.si+1)+' 组';
+  document.getElementById('exReps').textContent=repsText(parseSet(r[2]).reps);
+  document.getElementById('exTip').textContent=r[4]||'';
+  var t=document.getElementById('exTimer'); t.className='modal-timer work';
+  exWorkElapsed=0; t.textContent='本组计时 '+fmtTime(0);
+  exWorkTimer=setInterval(function(){ exWorkElapsed++; t.textContent='本组计时 '+fmtTime(exWorkElapsed); },1000);
+  var done=document.getElementById('exDone');
+  done.disabled=false; done.textContent='完成本组';
+  done.onclick=function(){ done.disabled=true; startRest(); };
+  document.getElementById('exSkip').classList.add('hidden');
+  renderNext();
+  speakStep(r, exState.si);
+}
+function startRest(){
+  if(exWorkTimer){clearInterval(exWorkTimer);exWorkTimer=null;}
+  var t=document.getElementById('exTimer');
+  t.className='modal-timer run';
+  var left=180;
+  t.textContent='休息中 '+fmtTime(left);
+  document.getElementById('exSkip').classList.remove('hidden');
+  var nx=nextExInfo();
+  speak(nx ? ('休息开始，3 分钟。下一动作：'+(nx.same?nx.name+' 第 '+nx.set+' 组':nx.name)) : '休息开始，3 分钟');
+  exTimer=setInterval(function(){
+    left--;
+    if(left<=0){
+      clearInterval(exTimer); exTimer=null;
+      document.getElementById('exSkip').classList.add('hidden');
+      speak('休息结束');
+      advanceEx();
+    }else{
+      t.textContent='休息中 '+fmtTime(left);
+    }
+  },1000);
+}
+function advanceEx(){
+  var d=days[exState.key];
+  var p=parseSet(d.ex.rows[exState.ei][2]);
+  if(exState.si+1 < p.sets){
+    exState.si++;
+  }else if(exState.ei+1 < d.ex.rows.length){
+    exState.ei++; exState.si=0;
+  }else{
+    finishEx(); return;
+  }
+  renderExStep();
+}
+function finishEx(){
+  if(exTimer){clearInterval(exTimer);exTimer=null;}
+  if(exWorkTimer){clearInterval(exWorkTimer);exWorkTimer=null;}
+  if(exTotalTimer){clearInterval(exTotalTimer);exTotalTimer=null;}
+  document.getElementById('exName').textContent='全部完成 🎉';
+  document.getElementById('exProg').textContent='今日力量训练已结束 · 总时长 '+fmtTime(exElapsed);
+  document.getElementById('exWeight').textContent='';
+  document.getElementById('exSet').textContent='干得漂亮';
+  document.getElementById('exReps').textContent='';
+  document.getElementById('exTip').textContent='记得 21:00 练后餐：乳清蛋白粉 60 克、麦片 2 勺、黄瓜 1 根。';
+  document.getElementById('exNext').classList.add('hidden');
+  var t=document.getElementById('exTimer'); t.className='modal-timer'; t.textContent='';
+  var done=document.getElementById('exDone');
+  done.textContent='关闭'; done.disabled=false; done.onclick=closeExModal;
+  document.getElementById('exSkip').classList.add('hidden');
+  speak('训练完成，干得漂亮');
+}
+function closeExModal(){
+  if(exTimer){clearInterval(exTimer);exTimer=null;}
+  if(exWorkTimer){clearInterval(exWorkTimer);exWorkTimer=null;}
+  if(exTotalTimer){clearInterval(exTotalTimer);exTotalTimer=null;}
+  document.getElementById('exModal').classList.add('hidden');
+  document.body.style.overflow='';
+}
+document.getElementById('exClose').onclick=closeExModal;
+document.getElementById('exModal').addEventListener('click',function(e){ if(e.target===this) closeExModal(); });
+document.getElementById('exSkip').onclick=function(){
+  if(exTimer){clearInterval(exTimer);exTimer=null;}
+  document.getElementById('exSkip').classList.add('hidden');
+  advanceEx();
+};
+document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !document.getElementById('exModal').classList.contains('hidden')) closeExModal(); });
+document.getElementById('exBlockHead').onclick=function(){ openExModal(currentKey); };
+var exVoiceBtn=document.getElementById('exVoice');
+function updateVoiceBtn(){ exVoiceBtn.textContent = exMuted ? '🔇' : '🔊'; }
+updateVoiceBtn();
+exVoiceBtn.onclick=function(){
+  exMuted=!exMuted;
+  try{ localStorage.setItem('jf_voice', exMuted?'off':'on'); }catch(e){}
+  updateVoiceBtn();
+  if(!exMuted) speak('语音播报已开启');
+};
+
+/* ===== 打卡表（本地保存，可选） ===== */
+var TRACK_KEY='jf_track_v1', LOG_KEY='jf_log_v1';
+function renderTrack(){
+  var saved={};try{saved=JSON.parse(localStorage.getItem(TRACK_KEY)||'{}');}catch(e){}
+  var rows=order.map(function(k){
+    var s=saved[k]||{};
+    function ck(n){return '<input type="checkbox" data-k="'+k+'" data-n="'+n+'" '+(s[n]?'checked':'')+'>';}
+    return '<tr><td>'+days[k].name+'</td><td>'+ck('ex')+'</td><td>'+ck('diet')+'</td><td>'+ck('sup')+'</td><td>'+ck('walk')+'</td><td><input type="text" data-k="'+k+'" data-w="1" value="'+(s.w||'')+'" placeholder="公斤"></td></tr>';
+  }).join('');
+  document.getElementById('trackTable').innerHTML='<tr><th>日</th><th>运动</th><th>饮食</th><th>补剂</th><th>步行×3</th><th>体重</th></tr>'+rows;
+  document.querySelectorAll('#trackTable input').forEach(function(i){
+    i.onchange=function(){saveTrack();};
+  });
+}
+function saveTrack(){
+  var o={};
+  document.querySelectorAll('#trackTable input[type=checkbox]').forEach(function(c){
+    o[c.dataset.k]=o[c.dataset.k]||{};o[c.dataset.k][c.dataset.n]=c.checked;
+  });
+  document.querySelectorAll('#trackTable input[type=text]').forEach(function(c){
+    o[c.dataset.k]=o[c.dataset.k]||{};o[c.dataset.k].w=c.value;
+  });
+  localStorage.setItem(TRACK_KEY,JSON.stringify(o));
+}
+function renderLog(){
+  var saved={};try{saved=JSON.parse(localStorage.getItem(LOG_KEY)||'[]');}catch(e){}
+  if(!saved.length){saved=[{d:'',w:'',c:'',n:'基线',m:'起点'}];}
+  while(saved.length<6){saved.push({d:'',w:'',c:'',n:'',m:''});}
+  document.getElementById('logTable').innerHTML='<tr><th>日期</th><th>体重(公斤)</th><th>腰围(厘米)</th><th>两周变化</th><th>判断/操作</th></tr>'+
+    saved.map(function(r,i){
+      return '<tr><td><input type="text" data-i="'+i+'" data-f="d" value="'+(r.d||'')+'"></td>'+
+        '<td><input type="text" data-i="'+i+'" data-f="w" value="'+(r.w||'')+'"></td>'+
+        '<td><input type="text" data-i="'+i+'" data-f="c" value="'+(r.c||'')+'"></td>'+
+        '<td><input type="text" data-i="'+i+'" data-f="n" value="'+(r.n||'')+'"></td>'+
+        '<td><input type="text" data-i="'+i+'" data-f="m" value="'+(r.m||'')+'"></td></tr>';
+    }).join('');
+  document.querySelectorAll('#logTable input').forEach(function(i){
+    i.oninput=function(){};
+  });
+}
+function saveLog(){
+  var arr=[];
+  document.querySelectorAll('#logTable input[data-f="d"]').forEach(function(inp,i){
+    arr.push({d:inp.value,
+      w:document.querySelector('#logTable input[data-i="'+i+'"][data-f="w"]').value,
+      c:document.querySelector('#logTable input[data-i="'+i+'"][data-f="c"]').value,
+      n:document.querySelector('#logTable input[data-i="'+i+'"][data-f="n"]').value,
+      m:document.querySelector('#logTable input[data-i="'+i+'"][data-f="m"]').value});
+  });
+  localStorage.setItem(LOG_KEY,JSON.stringify(arr));
+  flash('已保存');
+}
+function flash(t){
+  var b=document.getElementById('saveLog');var old=b.textContent;b.textContent=t;
+  setTimeout(function(){b.textContent=old;},1200);
+}
+function clearLog(){
+  if(confirm('清空本周打卡与体重记录？此操作不可撤销。')){
+    localStorage.removeItem(TRACK_KEY);localStorage.removeItem(LOG_KEY);
+    renderTrack();renderLog();
+  }
+}
+
+/* ===== 主题 ===== */
+function applyTheme(t){
+  document.documentElement.dataset.theme=t;
+  document.getElementById('themeBtn').textContent = t==='dark'?'☀️':'🌙';
+  try{localStorage.setItem('jf_theme',t);}catch(e){}
+}
+document.getElementById('themeBtn').onclick=function(){
+  applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+};
+
+/* ===== 初始化 ===== */
+var savedTheme='light';try{savedTheme=localStorage.getItem('jf_theme')||'light';}catch(e){}
+applyTheme(savedTheme);
+renderWeekbar();renderWeek();renderTrack();renderLog();
+document.getElementById('saveLog').onclick=saveLog;
+document.getElementById('clearLog').onclick=clearLog;
+document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){switchView(t.dataset.view);};});
+// 默认打开到今天
+var jsDay=new Date().getDay(); // 0=周日
+var todayKey=order[jsDay===0?6:jsDay-1];
+renderToday(todayKey);
+switchView('today');
+</script>
+</body>
+</html>
